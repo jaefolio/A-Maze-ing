@@ -16,12 +16,35 @@ class MazeValidation(BaseModel):
     SEED: int | None = None
     # ANIMATION: select which generator's steps the MLX viewer will replay.
     ALGORITHM: typing.Literal["origin_shift", "dfs"] = "origin_shift"
+    """Validates and normalizes maze configuration fields using Pydantic.
+
+    Attributes:
+        WIDTH: Maze width in cells.
+        HEIGHT: Maze height in cells.
+        ENTRY: Entry ``(x, y)`` cell coordinate inside the maze.
+        EXIT: Exit ``(x, y)`` cell coordinate inside the maze.
+        OUTPUT_FILE: Destination file path for the generated maze output.
+        PERFECT: Whether the generated maze must have a single unique path.
+        SEED: Optional random seed for reproducible maze generation.
+        ALGORITHM: Maze generation algorithm name, either ``"origin_shift"`` or
+            ``"dfs"``.
+    """
 
     @field_validator('ENTRY', 'EXIT', mode='before')
     @classmethod
     def parse_coordinates(cls,
                           value: typing.Any
                           ) -> tuple[int, int] | typing.Any:
+        """Parses comma-separated coordinate strings into integer tuples.
+
+        Args:
+            value: Raw coordinate input from configuration parsing.
+
+        Returns:
+            An ``(x, y)`` integer tuple if ``value`` is a
+            comma-separated string, or ``value`` unchanged
+            for further validation.
+        """
         if isinstance(value, str) and ',' in value:
             x, y = value.split(',')
             return (int(x.strip()), int(y.strip()))
@@ -29,6 +52,16 @@ class MazeValidation(BaseModel):
 
     @model_validator(mode='after')
     def validate_maze(self) -> 'MazeValidation':
+        """Validates dimension bounds and mazae positions after field parsing.
+
+        Returns:
+            The validated ``MazeValidation`` instance.
+
+        Raises:
+            ValueError: If dimensions are non-positive,
+                entry or exit coordinates fall outside grid bounds,
+                or entry and exit share the same cell.
+        """
         if self.WIDTH <= 0 or self.HEIGHT <= 0:
             raise ValueError(
                 "Maze dimensions must be positive"
@@ -51,6 +84,19 @@ class MazeValidation(BaseModel):
 
 
 def parse_config(filename: str) -> dict[str, typing.Any]:
+    """Reads a key-value configuration file and returns validated settings.
+
+    Args:
+        filename: Path to the configuration file.
+
+    Returns:
+        Dictionary of validated maze configuration values.
+
+    Raises:
+        ValueError: If a non-empty,
+            non-comment line lacks ``=`` or a key name,
+            or if validation fails.
+    """
     items: dict[str, typing.Any] = {}
 
     with open(filename, 'r') as file:

@@ -4,14 +4,18 @@ from mazegen.solver import solve_maze
 from render import generate_maze, parse_maze
 from pydantic import ValidationError
 from pathlib import Path
-import os
 import sys  # for sys.exit
 import typing
 
-os.environ.setdefault("XCURSOR_SIZE", '24')
-
 
 def main() -> None:
+    """Parses configuration, generate and save maze, and launches the renderer.
+
+    Raises:
+        SystemExit: Exits with status code ``1`` if CLI arguments are invalid,
+            configuration or maze generation fails,
+            or display initialization fails.
+    """
     if len(sys.argv) != 2:
         print("Usage: python3 a_maze_ing.py <config_file>")
         sys.exit(1)
