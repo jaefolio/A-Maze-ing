@@ -36,7 +36,7 @@ not every maze produced by each mode.
 
 ### Visualization and controls
 
-The MiniLibX renderer in `render.py` draws walls, a green entry, a red exit,
+The MiniLibX renderer in `app/render.py` draws walls, a green entry, a red exit,
 and a blue shortest-path line. Fully closed cells forming the "42" pattern are
 filled with a contrasting tan colour. The window is currently 2400 by 1500
 pixels.
