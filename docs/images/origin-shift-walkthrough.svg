@@ -1,0 +1,220 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1200" viewBox="0 0 1120 1200" role="img" aria-labelledby="title desc">
+<title id="title">Origin shifting through a real 3 by 3 maze</title>
+<desc id="desc">Four actual states from the generator with seed 1. Cells are A B C, D E F, G H I. The root moves from I to F, then E, then B. Blue arrows point to parents. Yellow marks the root. Green dashed segments mark removed walls; red solid segments mark added walls. All states have nine cells and eight passages.</desc>
+<rect width="1120" height="1200" rx="18" fill="#0f172a"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="32" y="43" fill="#f8fafc" font-size="28" font-weight="bold">Origin shift: watch the maze change</text>
+<text x="32" y="77" fill="#cbd5e1" font-size="18">3 × 3 cells · seed 1 · arrows point from each cell to its parent</text>
+<g data-step="0" data-root="I">
+<rect x="32" y="105" width="512" height="478" rx="14" fill="#1e293b" stroke="#475569"/>
+<text x="288" y="143" fill="#f8fafc" text-anchor="middle" font-size="23" font-weight="bold">0. Initial tree</text>
+<rect x="338" y="373" width="84" height="84" fill="#5b4614"/>
+<line x1="150" y1="185" x2="242" y2="185" stroke="#e2e8f0" stroke-width="6" />
+<line x1="150" y1="185" x2="150" y2="277" stroke="#e2e8f0" stroke-width="6" />
+<line x1="242" y1="185" x2="334" y2="185" stroke="#e2e8f0" stroke-width="6" />
+<line x1="334" y1="185" x2="426" y2="185" stroke="#e2e8f0" stroke-width="6" />
+<line x1="426" y1="185" x2="426" y2="277" stroke="#e2e8f0" stroke-width="6" />
+<line x1="150" y1="277" x2="150" y2="369" stroke="#e2e8f0" stroke-width="6" />
+<line x1="242" y1="277" x2="334" y2="277" stroke="#e2e8f0" stroke-width="6" />
+<line x1="242" y1="277" x2="242" y2="369" stroke="#e2e8f0" stroke-width="6" />
+<line x1="334" y1="277" x2="426" y2="277" stroke="#e2e8f0" stroke-width="6" />
+<line x1="334" y1="277" x2="334" y2="369" stroke="#e2e8f0" stroke-width="6" />
+<line x1="426" y1="277" x2="426" y2="369" stroke="#e2e8f0" stroke-width="6" />
+<line x1="150" y1="369" x2="150" y2="461" stroke="#e2e8f0" stroke-width="6" />
+<line x1="150" y1="461" x2="242" y2="461" stroke="#e2e8f0" stroke-width="6" />
+<line x1="242" y1="461" x2="334" y2="461" stroke="#e2e8f0" stroke-width="6" />
+<line x1="334" y1="461" x2="426" y2="461" stroke="#e2e8f0" stroke-width="6" />
+<line x1="426" y1="369" x2="426" y2="461" stroke="#e2e8f0" stroke-width="6" />
+<text x="346" y="392" fill="#facc15" font-size="18" font-weight="bold">I</text>
+<line x1="380" y1="323" x2="380" y2="382" stroke="#7dd3fc" stroke-width="2.5"/>
+<polygon points="380,382 375,372 385,372" fill="#7dd3fc"/>
+<text x="346" y="300" fill="#f1f5f9" font-size="18" font-weight="bold">F</text>
+<line x1="288" y1="415" x2="347" y2="415" stroke="#7dd3fc" stroke-width="2.5"/>
+<polygon points="347,415 337,420 337,410" fill="#7dd3fc"/>
+<text x="254" y="392" fill="#f1f5f9" font-size="18" font-weight="bold">H</text>
+<line x1="288" y1="323" x2="288" y2="401" stroke="#7dd3fc" stroke-width="2.5"/>
+<polygon points="288,401 283,391 293,391" fill="#7dd3fc"/>
+<text x="254" y="300" fill="#f1f5f9" font-size="18" font-weight="bold">E</text>
+<line x1="196" y1="415" x2="274" y2="415" stroke="#7dd3fc" stroke-width="2.5"/>
+<polygon points="274,415 264,420 264,410" fill="#7dd3fc"/>
+<text x="162" y="392" fill="#f1f5f9" font-size="18" font-weight="bold">G</text>
+<line x1="196" y1="323" x2="196" y2="401" stroke="#7dd3fc" stroke-width="2.5"/>
+<polygon points="196,401 191,391 201,391" fill="#7dd3fc"/>
+<text x="162" y="300" fill="#f1f5f9" font-size="18" font-weight="bold">D</text>
+<line x1="196" y1="231" x2="196" y2="309" stroke="#7dd3fc" stroke-width="2.5"/>
+<polygon points="196,309 191,299 201,299" fill="#7dd3fc"/>
+<text x="162" y="208" fill="#f1f5f9" font-size="18" font-weight="bold">A</text>
+<line x1="288" y1="231" x2="210" y2="231" stroke="#7dd3fc" stroke-width="2.5"/>
+<polygon points="210,231 220,226 220,236" fill="#7dd3fc"/>
+<text x="254" y="208" fill="#f1f5f9" font-size="18" font-weight="bold">B</text>
+<line x1="380" y1="231" x2="302" y2="231" stroke="#7dd3fc" stroke-width="2.5"/>
+<polygon points="302,231 312,226 312,236" fill="#7dd3fc"/>
+<text x="346" y="208" fill="#f1f5f9" font-size="18" font-weight="bold">C</text>
+<rect x="351" y="401" width="58" height="28" rx="7" fill="#facc15"/>
+<text x="380" y="420" fill="#111827" font-size="13" font-weight="bold" text-anchor="middle">ROOT</text>
+<text x="288" y="494" fill="#e2e8f0" font-size="18" text-anchor="middle">Root I has no parent.</text>
+<text x="288" y="523" fill="#e2e8f0" font-size="18" text-anchor="middle">No root shifts have happened yet.</text>
+<text x="288" y="556" fill="#94a3b8" font-size="16" text-anchor="middle">9 cells · 8 passages · connected · no cycles</text>
+</g>
+<g data-step="1" data-root="F">
+<rect x="576" y="105" width="512" height="478" rx="14" fill="#1e293b" stroke="#475569"/>
+<text x="832" y="143" fill="#f8fafc" text-anchor="middle" font-size="23" font-weight="bold">1. Move I → F</text>
+<rect x="882" y="281" width="84" height="84" fill="#5b4614"/>
+<line x1="694" y1="185" x2="786" y2="185" stroke="#e2e8f0" stroke-width="6" />
+<line x1="694" y1="185" x2="694" y2="277" stroke="#e2e8f0" stroke-width="6" />
+<line x1="786" y1="185" x2="878" y2="185" stroke="#e2e8f0" stroke-width="6" />
+<line x1="878" y1="185" x2="970" y2="185" stroke="#e2e8f0" stroke-width="6" />
+<line x1="970" y1="185" x2="970" y2="277" stroke="#e2e8f0" stroke-width="6" />
+<line x1="694" y1="277" x2="694" y2="369" stroke="#e2e8f0" stroke-width="6" />
+<line x1="786" y1="277" x2="878" y2="277" stroke="#e2e8f0" stroke-width="6" />
+<line x1="786" y1="277" x2="786" y2="369" stroke="#e2e8f0" stroke-width="6" />
+<line x1="878" y1="277" x2="970" y2="277" stroke="#e2e8f0" stroke-width="6" />
+<line x1="878" y1="277" x2="878" y2="369" stroke="#e2e8f0" stroke-width="6" />
+<line x1="970" y1="277" x2="970" y2="369" stroke="#e2e8f0" stroke-width="6" />
+<line x1="694" y1="369" x2="694" y2="461" stroke="#e2e8f0" stroke-width="6" />
+<line x1="694" y1="461" x2="786" y2="461" stroke="#e2e8f0" stroke-width="6" />
+<line x1="786" y1="461" x2="878" y2="461" stroke="#e2e8f0" stroke-width="6" />
+<line x1="878" y1="461" x2="970" y2="461" stroke="#e2e8f0" stroke-width="6" />
+<line x1="970" y1="369" x2="970" y2="461" stroke="#e2e8f0" stroke-width="6" />
+<line x1="924" y1="415" x2="924" y2="356" stroke="#7dd3fc" stroke-width="2.5"/>
+<polygon points="924,356 929,366 919,366" fill="#7dd3fc"/>
+<text x="890" y="392" fill="#f1f5f9" font-size="18" font-weight="bold">I</text>
+<text x="890" y="300" fill="#facc15" font-size="18" font-weight="bold">F</text>
+<line x1="832" y1="415" x2="910" y2="415" stroke="#7dd3fc" stroke-width="2.5"/>
+<polygon points="910,415 900,420 900,410" fill="#7dd3fc"/>
+<text x="798" y="392" fill="#f1f5f9" font-size="18" font-weight="bold">H</text>
+<line x1="832" y1="323" x2="832" y2="401" stroke="#7dd3fc" stroke-width="2.5"/>
+<polygon points="832,401 827,391 837,391" fill="#7dd3fc"/>
+<text x="798" y="300" fill="#f1f5f9" font-size="18" font-weight="bold">E</text>
+<line x1="740" y1="415" x2="818" y2="415" stroke="#7dd3fc" stroke-width="2.5"/>
+<polygon points="818,415 808,420 808,410" fill="#7dd3fc"/>
+<text x="706" y="392" fill="#f1f5f9" font-size="18" font-weight="bold">G</text>
+<line x1="740" y1="323" x2="740" y2="401" stroke="#7dd3fc" stroke-width="2.5"/>
+<polygon points="740,401 735,391 745,391" fill="#7dd3fc"/>
+<text x="706" y="300" fill="#f1f5f9" font-size="18" font-weight="bold">D</text>
+<line x1="740" y1="231" x2="740" y2="309" stroke="#7dd3fc" stroke-width="2.5"/>
+<polygon points="740,309 735,299 745,299" fill="#7dd3fc"/>
+<text x="706" y="208" fill="#f1f5f9" font-size="18" font-weight="bold">A</text>
+<line x1="832" y1="231" x2="754" y2="231" stroke="#7dd3fc" stroke-width="2.5"/>
+<polygon points="754,231 764,226 764,236" fill="#7dd3fc"/>
+<text x="798" y="208" fill="#f1f5f9" font-size="18" font-weight="bold">B</text>
+<line x1="924" y1="231" x2="846" y2="231" stroke="#7dd3fc" stroke-width="2.5"/>
+<polygon points="846,231 856,226 856,236" fill="#7dd3fc"/>
+<text x="890" y="208" fill="#f1f5f9" font-size="18" font-weight="bold">C</text>
+<rect x="895" y="309" width="58" height="28" rx="7" fill="#facc15"/>
+<text x="924" y="328" fill="#111827" font-size="13" font-weight="bold" text-anchor="middle">ROOT</text>
+<text x="832" y="494" fill="#e2e8f0" font-size="18" text-anchor="middle">Reverse F → I into I → F.</text>
+<text x="832" y="523" fill="#e2e8f0" font-size="18" text-anchor="middle">Move the root; walls stay unchanged.</text>
+<text x="832" y="556" fill="#94a3b8" font-size="16" text-anchor="middle">9 cells · 8 passages · connected · no cycles</text>
+</g>
+<g data-step="2" data-root="E">
+<rect x="32" y="607" width="512" height="478" rx="14" fill="#1e293b" stroke="#475569"/>
+<text x="288" y="645" fill="#f8fafc" text-anchor="middle" font-size="23" font-weight="bold">2. Move F → E</text>
+<rect x="246" y="783" width="84" height="84" fill="#5b4614"/>
+<line x1="150" y1="687" x2="242" y2="687" stroke="#e2e8f0" stroke-width="6" />
+<line x1="150" y1="687" x2="150" y2="779" stroke="#e2e8f0" stroke-width="6" />
+<line x1="242" y1="687" x2="334" y2="687" stroke="#e2e8f0" stroke-width="6" />
+<line x1="334" y1="687" x2="426" y2="687" stroke="#e2e8f0" stroke-width="6" />
+<line x1="426" y1="687" x2="426" y2="779" stroke="#e2e8f0" stroke-width="6" />
+<line x1="150" y1="779" x2="150" y2="871" stroke="#e2e8f0" stroke-width="6" />
+<line x1="242" y1="779" x2="334" y2="779" stroke="#e2e8f0" stroke-width="6" />
+<line x1="242" y1="779" x2="242" y2="871" stroke="#e2e8f0" stroke-width="6" />
+<line x1="334" y1="779" x2="426" y2="779" stroke="#e2e8f0" stroke-width="6" />
+<line x1="426" y1="779" x2="426" y2="871" stroke="#e2e8f0" stroke-width="6" />
+<line x1="150" y1="871" x2="150" y2="963" stroke="#e2e8f0" stroke-width="6" />
+<line x1="150" y1="963" x2="242" y2="963" stroke="#e2e8f0" stroke-width="6" />
+<line x1="242" y1="871" x2="334" y2="871" stroke="#e2e8f0" stroke-width="6" />
+<line x1="242" y1="963" x2="334" y2="963" stroke="#e2e8f0" stroke-width="6" />
+<line x1="334" y1="963" x2="426" y2="963" stroke="#e2e8f0" stroke-width="6" />
+<line x1="426" y1="871" x2="426" y2="963" stroke="#e2e8f0" stroke-width="6" />
+<line x1="334" y1="782" x2="334" y2="868" stroke="#4ade80" stroke-width="7" stroke-dasharray="10 9"/>
+<line x1="245" y1="871" x2="331" y2="871" stroke="#fb7185" stroke-width="7" />
+<line x1="380" y1="917" x2="380" y2="839" stroke="#7dd3fc" stroke-width="2.5"/>
+<polygon points="380,839 385,849 375,849" fill="#7dd3fc"/>
+<text x="346" y="894" fill="#f1f5f9" font-size="18" font-weight="bold">I</text>
+<line x1="380" y1="825" x2="321" y2="825" stroke="#7dd3fc" stroke-width="2.5"/>
+<polygon points="321,825 331,820 331,830" fill="#7dd3fc"/>
+<text x="346" y="802" fill="#f1f5f9" font-size="18" font-weight="bold">F</text>
+<line x1="288" y1="917" x2="366" y2="917" stroke="#7dd3fc" stroke-width="2.5"/>
+<polygon points="366,917 356,922 356,912" fill="#7dd3fc"/>
+<text x="254" y="894" fill="#f1f5f9" font-size="18" font-weight="bold">H</text>
+<text x="254" y="802" fill="#facc15" font-size="18" font-weight="bold">E</text>
+<line x1="196" y1="917" x2="274" y2="917" stroke="#7dd3fc" stroke-width="2.5"/>
+<polygon points="274,917 264,922 264,912" fill="#7dd3fc"/>
+<text x="162" y="894" fill="#f1f5f9" font-size="18" font-weight="bold">G</text>
+<line x1="196" y1="825" x2="196" y2="903" stroke="#7dd3fc" stroke-width="2.5"/>
+<polygon points="196,903 191,893 201,893" fill="#7dd3fc"/>
+<text x="162" y="802" fill="#f1f5f9" font-size="18" font-weight="bold">D</text>
+<line x1="196" y1="733" x2="196" y2="811" stroke="#7dd3fc" stroke-width="2.5"/>
+<polygon points="196,811 191,801 201,801" fill="#7dd3fc"/>
+<text x="162" y="710" fill="#f1f5f9" font-size="18" font-weight="bold">A</text>
+<line x1="288" y1="733" x2="210" y2="733" stroke="#7dd3fc" stroke-width="2.5"/>
+<polygon points="210,733 220,728 220,738" fill="#7dd3fc"/>
+<text x="254" y="710" fill="#f1f5f9" font-size="18" font-weight="bold">B</text>
+<line x1="380" y1="733" x2="302" y2="733" stroke="#7dd3fc" stroke-width="2.5"/>
+<polygon points="302,733 312,728 312,738" fill="#7dd3fc"/>
+<text x="346" y="710" fill="#f1f5f9" font-size="18" font-weight="bold">C</text>
+<rect x="259" y="811" width="58" height="28" rx="7" fill="#facc15"/>
+<text x="288" y="830" fill="#111827" font-size="13" font-weight="bold" text-anchor="middle">ROOT</text>
+<text x="288" y="996" fill="#e2e8f0" font-size="18" text-anchor="middle">Open F–E; close E–H.</text>
+<text x="288" y="1025" fill="#e2e8f0" font-size="18" text-anchor="middle">F now points to E; E is the root.</text>
+<text x="288" y="1058" fill="#94a3b8" font-size="16" text-anchor="middle">9 cells · 8 passages · connected · no cycles</text>
+</g>
+<g data-step="3" data-root="B">
+<rect x="576" y="607" width="512" height="478" rx="14" fill="#1e293b" stroke="#475569"/>
+<text x="832" y="645" fill="#f8fafc" text-anchor="middle" font-size="23" font-weight="bold">3. Move E → B</text>
+<rect x="790" y="691" width="84" height="84" fill="#5b4614"/>
+<line x1="694" y1="687" x2="786" y2="687" stroke="#e2e8f0" stroke-width="6" />
+<line x1="694" y1="687" x2="694" y2="779" stroke="#e2e8f0" stroke-width="6" />
+<line x1="786" y1="687" x2="878" y2="687" stroke="#e2e8f0" stroke-width="6" />
+<line x1="786" y1="687" x2="786" y2="779" stroke="#e2e8f0" stroke-width="6" />
+<line x1="878" y1="687" x2="970" y2="687" stroke="#e2e8f0" stroke-width="6" />
+<line x1="970" y1="687" x2="970" y2="779" stroke="#e2e8f0" stroke-width="6" />
+<line x1="694" y1="779" x2="694" y2="871" stroke="#e2e8f0" stroke-width="6" />
+<line x1="786" y1="779" x2="786" y2="871" stroke="#e2e8f0" stroke-width="6" />
+<line x1="878" y1="779" x2="970" y2="779" stroke="#e2e8f0" stroke-width="6" />
+<line x1="970" y1="779" x2="970" y2="871" stroke="#e2e8f0" stroke-width="6" />
+<line x1="694" y1="871" x2="694" y2="963" stroke="#e2e8f0" stroke-width="6" />
+<line x1="694" y1="963" x2="786" y2="963" stroke="#e2e8f0" stroke-width="6" />
+<line x1="786" y1="871" x2="878" y2="871" stroke="#e2e8f0" stroke-width="6" />
+<line x1="786" y1="963" x2="878" y2="963" stroke="#e2e8f0" stroke-width="6" />
+<line x1="878" y1="963" x2="970" y2="963" stroke="#e2e8f0" stroke-width="6" />
+<line x1="970" y1="871" x2="970" y2="963" stroke="#e2e8f0" stroke-width="6" />
+<line x1="789" y1="779" x2="875" y2="779" stroke="#4ade80" stroke-width="7" stroke-dasharray="10 9"/>
+<line x1="786" y1="690" x2="786" y2="776" stroke="#fb7185" stroke-width="7" />
+<line x1="924" y1="917" x2="924" y2="839" stroke="#7dd3fc" stroke-width="2.5"/>
+<polygon points="924,839 929,849 919,849" fill="#7dd3fc"/>
+<text x="890" y="894" fill="#f1f5f9" font-size="18" font-weight="bold">I</text>
+<line x1="924" y1="825" x2="846" y2="825" stroke="#7dd3fc" stroke-width="2.5"/>
+<polygon points="846,825 856,820 856,830" fill="#7dd3fc"/>
+<text x="890" y="802" fill="#f1f5f9" font-size="18" font-weight="bold">F</text>
+<line x1="832" y1="917" x2="910" y2="917" stroke="#7dd3fc" stroke-width="2.5"/>
+<polygon points="910,917 900,922 900,912" fill="#7dd3fc"/>
+<text x="798" y="894" fill="#f1f5f9" font-size="18" font-weight="bold">H</text>
+<line x1="832" y1="825" x2="832" y2="766" stroke="#7dd3fc" stroke-width="2.5"/>
+<polygon points="832,766 837,776 827,776" fill="#7dd3fc"/>
+<text x="798" y="802" fill="#f1f5f9" font-size="18" font-weight="bold">E</text>
+<line x1="740" y1="917" x2="818" y2="917" stroke="#7dd3fc" stroke-width="2.5"/>
+<polygon points="818,917 808,922 808,912" fill="#7dd3fc"/>
+<text x="706" y="894" fill="#f1f5f9" font-size="18" font-weight="bold">G</text>
+<line x1="740" y1="825" x2="740" y2="903" stroke="#7dd3fc" stroke-width="2.5"/>
+<polygon points="740,903 735,893 745,893" fill="#7dd3fc"/>
+<text x="706" y="802" fill="#f1f5f9" font-size="18" font-weight="bold">D</text>
+<line x1="740" y1="733" x2="740" y2="811" stroke="#7dd3fc" stroke-width="2.5"/>
+<polygon points="740,811 735,801 745,801" fill="#7dd3fc"/>
+<text x="706" y="710" fill="#f1f5f9" font-size="18" font-weight="bold">A</text>
+<text x="798" y="710" fill="#facc15" font-size="18" font-weight="bold">B</text>
+<line x1="924" y1="733" x2="865" y2="733" stroke="#7dd3fc" stroke-width="2.5"/>
+<polygon points="865,733 875,728 875,738" fill="#7dd3fc"/>
+<text x="890" y="710" fill="#f1f5f9" font-size="18" font-weight="bold">C</text>
+<rect x="803" y="719" width="58" height="28" rx="7" fill="#facc15"/>
+<text x="832" y="738" fill="#111827" font-size="13" font-weight="bold" text-anchor="middle">ROOT</text>
+<text x="832" y="996" fill="#e2e8f0" font-size="18" text-anchor="middle">Open E–B; close B–A.</text>
+<text x="832" y="1025" fill="#e2e8f0" font-size="18" text-anchor="middle">E now points to B; B is the root.</text>
+<text x="832" y="1058" fill="#94a3b8" font-size="16" text-anchor="middle">9 cells · 8 passages · connected · no cycles</text>
+</g>
+<text x="32" y="1130" fill="#facc15" font-size="18">Yellow = root</text>
+<text x="252" y="1130" fill="#7dd3fc" font-size="18">Blue arrows = parent direction</text>
+<text x="32" y="1170" fill="#4ade80" font-size="18">Green dashes = wall removed</text>
+<text x="577" y="1170" fill="#fb7185" font-size="18">Red line = wall added</text>
+</g></svg>

@@ -183,10 +183,9 @@ neighbour's previous parent connection, preserving the tree structure.
 
 #### 1. Build the initial tree
 
-After parameter validation, `_build_initial_tree()` discovers every walkable
-cell using a stack. A cell is marked discovered as soon as it is added to
-`parent`, not when it is later popped. This prevents two cells from assigning
-different parents to the same neighbour.
+`_build_initial_tree()` discovers walkable cells using a last-in, first-out
+stack. Assigning a parent marks a neighbour discovered immediately, preventing
+another cell from assigning it a different parent later.
 
 ```mermaid
 flowchart TD
@@ -210,27 +209,11 @@ flowchart TD
     linkStyle default stroke:#94a3b8
 ```
 
-This stage is deterministic: the stack starts at the same root and directions
-are examined in the same order. The last eligible neighbour pushed is the next
-one explored. Random choices begin in the root-shifting stage.
+#### 2. Run origin shifting and finish generation
 
-![Initial 20 by 15 spanning tree before origin shifting, with regular branching corridors, blocked 42 cells, and its root at the bottom-right](docs/images/initial-spanning-tree.png)
-
-This is the initial tree produced by `_build_initial_tree()` using the 20×15
-configuration, before any origin shifts. It has 282 walkable cells and 281
-passages, so it is already connected and has no cycles. Green marks the entry;
-the red bottom-right cell at `(19, 14)` is both the configured exit and the
-initial root. The solution overlay is hidden to make the tree easier to inspect.
-Its regular branching shape comes from the fixed neighbour order and stack
-behaviour, not from randomness; the seed has not been used at this stage.
-
-#### 2. Shift the root and finish generation
-
-`generate()` controls the number of shifts and optional progress reports.
-`_shift_origin()` selects a neighbour from the cells in the tree, then changes
-two parent entries. A neighbour can be selected even if a wall currently
-separates it from the root: adjacency, not an existing passage, determines the
-available choices.
+`generate()` controls the iteration count and callbacks. `_shift_origin()`
+selects a neighbour and changes the parent map; the final wall grid is carved
+after the shifts finish.
 
 ```mermaid
 flowchart TD
@@ -263,46 +246,72 @@ flowchart TD
     linkStyle default stroke:#94a3b8
 ```
 
-The two assignments replace the chosen neighbour's previous parent connection
-with a connection to the old root. They change the parent map; the production
-wall grid is carved afterward. During animation, the renderer reconstructs a
-temporary wall grid from each reported parent map. Progress callbacks do not
-cover the extra loop openings in non-perfect mode.
+#### 3. Follow the root through a small maze
 
-#### 3. Inspect one shift
+This 3×3 example comes from your actual `_build_initial_tree()` and
+`_shift_origin()` methods with seed `1`. Cells are labelled by position:
 
-The diagram below shows one shift from **R** to its neighbour **N**. Arrows
-point from a cell to its parent. All connected pairs are orthogonal neighbours
-at the coordinates shown. The red connection `N → P` is removed, and the green
-connection `R → N` is added. The highlighted node has no parent: it is the root.
-
-```mermaid
-flowchart LR
-    subgraph before[Before the shift]
-        direction TB
-        N1["N (1, 0)"] --> P1["P (1, 1)"]
-        P1 --> Q1["Q (0, 1)"]
-        Q1 --> R1["R (0, 0): root"]
-    end
-    subgraph after[After the shift]
-        direction TB
-        P2["P (1, 1)"] --> Q2["Q (0, 1)"]
-        Q2 --> R2["R (0, 0)"]
-        R2 --> N2["N (1, 0): root"]
-    end
-    classDef default fill:#1e293b,color:#f8fafc,stroke:#94a3b8
-    classDef root fill:#facc15,color:#111827,stroke:#a16207
-    class R1,N2 root
-    style before fill:#0f172a,stroke:#64748b,color:#f8fafc
-    style after fill:#0f172a,stroke:#64748b,color:#f8fafc
-    linkStyle default stroke:#94a3b8
-    linkStyle 0 stroke:#ef4444,stroke-width:3px
-    linkStyle 5 stroke:#22c55e,stroke-width:3px
+```text
+A (0,0)   B (1,0)   C (2,0)
+D (0,1)   E (1,1)   F (2,1)
+G (0,2)   H (1,2)   I (2,2)
 ```
 
-The maze stays connected and has three connections for four cells in both
-states. If the chosen neighbour already points to the old root, the existing
-passage remains open and only its parent direction changes.
+![Four actual states of a 3 by 3 maze: the root moves from I to F without changing walls, then to E and B while opening and closing passages](docs/images/origin-shift-walkthrough.svg)
+
+- **Panel 0 — initial tree:** the stack-based traversal has connected all nine
+  cells with eight passages. The bottom-right cell **I** is the root and has no
+  parent. Every blue arrow points from a cell to its parent; following the
+  arrows eventually reaches I.
+- **Panel 1 — I → F:** F already points to I. Set I's parent to F, then set F's
+  parent to `None`. The arrow reverses and F becomes the root, but the same
+  passage stays open. **A root move does not always change a wall.**
+- **Panel 2 — F → E:** E previously points to H. Set F's parent to E, then clear
+  E's parent. **Remove the F–E wall** to open that passage, and **add the E–H
+  wall** to close the previous connection. E is the new root.
+- **Panel 3 — E → B:** B previously points to A. Open E–B and close B–A by
+  updating E's parent to B and clearing B's parent. B becomes the root.
+
+Yellow marks the root. Blue arrows are **parent pointers**, not the shortest
+solution path. Green dashed segments mark walls removed by that step; red solid
+segments mark walls added. The letter labels are only for this illustration;
+actual parent-map keys are `(x, y)` tuples.
+
+Every panel remains connected with **9 cells, 8 passages, and no cycles**.
+The 3×3 maze is too small for the "42" pattern, so no cells are blocked here.
+This walkthrough stops after three root moves; normal generation performs
+`width * height * 10` moves, which is 90 for a 3×3 maze.
+
+#### How these pictures relate to the code
+
+1. `_build_initial_tree()` starts with only I on its stack. It pops a current
+   cell, checks neighbours in North, East, South, West order, and assigns each
+   newly discovered neighbour a parent before pushing it. A cell already in
+   `parent` is not added again. The last cell pushed is explored next.
+2. `_shift_origin()` chooses a random orthogonal neighbour of the current root
+   from cells in the parent map. The shared wall does **not** have to be open
+   already, as the move from F to E demonstrates.
+3. It sets `parent[old_root] = new_root` and `parent[new_root] = None`, then
+   returns the new root. The pictures show the walls implied by those parent
+   connections; the method itself changes the dictionary, not `maze.walls`.
+4. `generate()` repeats the shift and reports the current tree through `on_step`
+   when a callback is provided. After shifting, `_carve_tree()` opens the
+   remaining parent-child connections in a fresh wall grid.
+5. Perfect mode returns that tree. Non-perfect mode adds extra passages and
+   validates the result, retrying up to 100 attempts when necessary. Extra loop
+   openings are not individually reported by the current callback.
+
+#### Initial tree at the configured maze size
+
+![Initial 20 by 15 spanning tree before origin shifting, with regular branching corridors, blocked 42 cells, and its root at the bottom-right](docs/images/initial-spanning-tree.png)
+
+This is the initial tree produced by `_build_initial_tree()` using the 20×15
+configuration, before any origin shifts. It has 282 walkable cells and 281
+passages, so it is already connected and has no cycles. Green marks the entry;
+the red bottom-right cell at `(19, 14)` is both the configured exit and the
+initial root. The solution overlay is hidden to make the tree easier to inspect.
+Its regular branching shape comes from the fixed neighbour order and stack
+behaviour, not from randomness; the seed has not been used at this stage.
 
 The explicit parent map makes the tree invariant easy to
 inspect and allows root movements to be visualized without recursive calls.
@@ -328,6 +337,10 @@ flowchart TD
     D --> B
     C -->|No| E[Pop the top cell to backtrack]
     E --> B
+    classDef default fill:#1e293b,color:#f8fafc,stroke:#94a3b8
+    classDef success fill:#14532d,color:#f0fdf4,stroke:#4ade80
+    class F success
+    linkStyle default stroke:#94a3b8
 ```
 
 ### Non-perfect mode and solving
