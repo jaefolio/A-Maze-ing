@@ -20,10 +20,11 @@ fclean: clean
 	rm -rf .venv
 
 lint: .venv/bin/python
-	.venv/bin/python -m flake8 . --extend-exclude=.venv
-	.venv/bin/python -m mypy . --warn-return-any --warn-unused-ignores \
+	.venv/bin/python -m flake8 . --extend-exclude=.venv,venv
+	.venv/bin/python -m mypy . --exclude '(^|/)\.?venv/' \
+		--warn-return-any --warn-unused-ignores \
 		--ignore-missing-imports --disallow-untyped-defs --check-untyped-defs
 
 lint-strict: .venv/bin/python
-	.venv/bin/python -m flake8 . --extend-exclude=.venv
-	.venv/bin/python -m mypy . --strict
+	.venv/bin/python -m flake8 . --extend-exclude=.venv,venv
+	.venv/bin/python -m mypy . --exclude '(^|/)\.?venv/' --strict
