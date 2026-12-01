@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-labelledby="title description">
+  <title id="title">Wall encoding for hexadecimal A</title>
+  <desc id="description">A equals binary 1010. The west and east walls are closed, while the north and south boundaries are open. Orange solid lines mean closed; green dashed lines mean open.</desc>
+  <rect width="640" height="360" rx="16" fill="#1e1e2e"/>
+  <g font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+    <text x="320" y="37" fill="#f8fafc" font-size="23" font-weight="bold">One cell, four wall bits</text>
+    <text x="320" y="81" fill="#86efac" font-size="17">North = 1 · open</text>
+    <text x="320" y="278" fill="#86efac" font-size="17">South = 4 · open</text>
+    <text x="158" y="164" fill="#fdba74" font-size="17">West = 8</text>
+    <text x="158" y="188" fill="#fdba74" font-size="16">closed</text>
+    <text x="482" y="164" fill="#fdba74" font-size="17">East = 2</text>
+    <text x="482" y="188" fill="#fdba74" font-size="16">closed</text>
+    <text x="320" y="180" fill="#f8fafc" font-size="40" font-weight="bold">A</text>
+    <text x="320" y="211" fill="#cbd5e1" font-size="15">8 + 2 = 10</text>
+    <text x="320" y="324" fill="#cbd5e1" font-size="17">Bits W S E N = 1 0 1 0</text>
+  </g>
+  <g stroke-width="7">
+    <path d="M260 110 V240 M380 110 V240" stroke="#fb923c"/>
+    <path d="M260 110 H380 M260 240 H380" stroke="#4ade80" stroke-dasharray="10 9"/>
+  </g>
+</svg>
