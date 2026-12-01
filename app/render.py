@@ -73,6 +73,7 @@ class MazeState:
     show_path: bool = True
     color_index: int = 0
     animate: bool = False
+    origin: tuple[int, int] | None = None
 
 
 def parse_maze(
@@ -250,8 +251,18 @@ def draw_maze(maze: MazeState) -> None:
     corridor = tile - wall_t
     inner = max(2, corridor * 3 // 5)
     pad = wall_t + (corridor - inner) // 2
-    # pad = max(1, wall_t + tile // 6)
-    # inner = max(1, tile - pad * 2)
+
+    # origin's position
+    if maze.origin is not None:
+        origin_x, origin_y = maze.origin
+        draw_block(
+            maze.buf, maze.size_line, maze.bpp,
+            offset_x + (origin_x * tile) + pad,
+            offset_y + (origin_y * tile) + pad,
+            inner,
+            inner,
+            0xFFFF3B30
+        )
 
     # path coloring
     if maze.show_path is True:
@@ -410,11 +421,11 @@ def on_key(keycode: int, maze: MazeState) -> int:
                 parent: dict[tuple[int, int], tuple[int, int] | None],
                 root: tuple[int, int]
                 ) -> None:
-            _ = root
             step[0] += 1
             if not maze.animate or step[0] % 10 != 0:
                 return
 
+            maze.origin = root
             maze.grid = wall_steps(
                 parent, cols, rows, entry, exit
             )
@@ -426,6 +437,7 @@ def on_key(keycode: int, maze: MazeState) -> int:
             exit=exit,
             on_step=(on_step if maze.animate else None)
         )
+        maze.origin = None
 
         new_path = compute_path(new_maze)
         if not new_path:
