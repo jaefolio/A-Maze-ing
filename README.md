@@ -129,9 +129,6 @@ configuration file. Successful export replaces an existing output file.
 | `make lint` | Run flake8 and mypy with the subject's mandatory flags. |
 | `make lint-strict` | Run flake8 and `mypy . --strict`. |
 
-After `fclean`, run `make install` again. The lint targets check the current
-working tree; a successful package build does not replace these checks.
-
 ## Configuration file
 
 Each setting is a `KEY=VALUE` pair on its own line. Empty lines and lines whose
@@ -184,6 +181,96 @@ and the root points to `None`. It then performs `width * height * 10` random roo
 shifts. A shift makes the old root point to a neighbouring cell and removes that
 neighbour's previous parent connection, preserving the tree structure.
 
+#### 1. Build the initial tree
+
+After parameter validation, `_build_initial_tree()` discovers every walkable
+cell using a stack. A cell is marked discovered as soon as it is added to
+`parent`, not when it is later popped. This prevents two cells from assigning
+different parents to the same neighbour.
+
+```mermaid
+flowchart TD
+    A["Choose bottom-right root<br/>parent = {root: None}<br/>stack = [root]"] --> B{"Is the stack empty?"}
+    B -->|No| C["Pop the last cell from the stack<br/>This is the current cell"]
+    C --> D["Examine the next neighbour<br/>Order: North, East, South, West"]
+    D --> E{"In bounds, not blocked,<br/>and not already in parent?"}
+    E -->|Yes| F["Set parent of neighbour to current cell<br/>Push neighbour onto the stack"]
+    E -->|No| G{"More directions to check?"}
+    F --> G
+    G -->|Yes| D
+    G -->|No| B
+    B -->|Yes| H{"Discovered every walkable cell?"}
+    H -->|No| I["Raise: walkable cells are disconnected"]
+    H -->|Yes| J["Initial spanning tree is ready"]
+    classDef default fill:#1e293b,color:#f8fafc,stroke:#94a3b8
+    classDef success fill:#14532d,color:#f0fdf4,stroke:#4ade80
+    classDef failure fill:#7f1d1d,color:#fff1f2,stroke:#fb7185
+    class J success
+    class I failure
+    linkStyle default stroke:#94a3b8
+```
+
+This stage is deterministic: the stack starts at the same root and directions
+are examined in the same order. The last eligible neighbour pushed is the next
+one explored. Random choices begin in the root-shifting stage.
+
+![Initial 20 by 15 spanning tree before origin shifting, with regular branching corridors, blocked 42 cells, and its root at the bottom-right](docs/images/initial-spanning-tree.png)
+
+This is the initial tree produced by `_build_initial_tree()` using the 20×15
+configuration, before any origin shifts. It has 282 walkable cells and 281
+passages, so it is already connected and has no cycles. Green marks the entry;
+the red bottom-right cell at `(19, 14)` is both the configured exit and the
+initial root. The solution overlay is hidden to make the tree easier to inspect.
+Its regular branching shape comes from the fixed neighbour order and stack
+behaviour, not from randomness; the seed has not been used at this stage.
+
+#### 2. Shift the root and finish generation
+
+`generate()` controls the number of shifts and optional progress reports.
+`_shift_origin()` selects a neighbour from the cells in the tree, then changes
+two parent entries. A neighbour can be selected even if a wall currently
+separates it from the root: adjacency, not an existing passage, determines the
+available choices.
+
+```mermaid
+flowchart TD
+    A["Initial tree ready<br/>Report it if on_step is provided<br/>Set i = 0 and limit = width × height × 10"] --> B{"Is i less than limit?"}
+    B -->|Yes| C["Collect orthogonal neighbours of root<br/>Keep only in-bounds cells present in parent"]
+    C --> D{"Are any neighbours available?"}
+    D -->|No| E["Keep the existing root and parent map"]
+    D -->|Yes| F["Randomly choose neighbour N<br/>Let R be the current root"]
+    F --> G["Set parent[R] = N<br/>The old root now points to N"]
+    G --> H["Set parent[N] = None<br/>N loses its previous parent"]
+    H --> I["Return N as the new root"]
+    E --> J["Report updated parent map and root<br/>if on_step is provided<br/>Increment i"]
+    I --> J
+    J --> B
+    B -->|No| K["Create a grid with all walls closed<br/>Carve every remaining parent-child connection"]
+    K --> L{"PERFECT is True?"}
+    L -->|Yes| M["Return the perfect maze"]
+    L -->|No| N["Try adding extra passages to create loops"]
+    N --> O{"Loop creation succeeded<br/>and non-perfect validation passes?"}
+    O -->|Yes| P["Return the non-perfect maze"]
+    O -->|No| Q{"Fewer than 100 attempts used?"}
+    Q -->|Yes| R["Build a fresh initial tree<br/>using the first flowchart"]
+    R --> A
+    Q -->|No| S["Raise: failed to generate a valid non-perfect maze"]
+    classDef default fill:#1e293b,color:#f8fafc,stroke:#94a3b8
+    classDef success fill:#14532d,color:#f0fdf4,stroke:#4ade80
+    classDef failure fill:#7f1d1d,color:#fff1f2,stroke:#fb7185
+    class M,P success
+    class S failure
+    linkStyle default stroke:#94a3b8
+```
+
+The two assignments replace the chosen neighbour's previous parent connection
+with a connection to the old root. They change the parent map; the production
+wall grid is carved afterward. During animation, the renderer reconstructs a
+temporary wall grid from each reported parent map. Progress callbacks do not
+cover the extra loop openings in non-perfect mode.
+
+#### 3. Inspect one shift
+
 The diagram below shows one shift from **R** to its neighbour **N**. Arrows
 point from a cell to its parent. All connected pairs are orthogonal neighbours
 at the coordinates shown. The red connection `N → P` is removed, and the green
@@ -203,8 +290,12 @@ flowchart LR
         Q2 --> R2["R (0, 0)"]
         R2 --> N2["N (1, 0): root"]
     end
+    classDef default fill:#1e293b,color:#f8fafc,stroke:#94a3b8
     classDef root fill:#facc15,color:#111827,stroke:#a16207
     class R1,N2 root
+    style before fill:#0f172a,stroke:#64748b,color:#f8fafc
+    style after fill:#0f172a,stroke:#64748b,color:#f8fafc
+    linkStyle default stroke:#94a3b8
     linkStyle 0 stroke:#ef4444,stroke-width:3px
     linkStyle 5 stroke:#22c55e,stroke-width:3px
 ```
@@ -336,8 +427,8 @@ and build configuration.
 
 | Contributor | Main responsibility |
 | --- | --- |
-| `jifoo` | Maze model, generation algorithms, topology validation, generation callbacks, and reusable-package preparation. |
-| `zetan` | Configuration parsing, BFS solver, MiniLibX rendering, keyboard interactions, and generation animation. |
+| `jifoo` | Maze model, generation algorithms and progress reporting, topology validation, and reusable-package preparation. |
+| `zetan` | Configuration parsing, BFS solver, MiniLibX rendering and animation, and keyboard interactions. |
 | Shared | Application integration, reviews, debugging, testing, and documentation. |
 
 ### Planning and how it evolved
@@ -409,16 +500,7 @@ Python's `venv` and pip.
 
 AI assistance was used to explain wall-bit operations and algorithms, review
 validation and callback behaviour, investigate integration and typing problems,
-connect parsing/generation/solving/export, prepare docstrings and Makefile
-recipes, and provide packaging guidance. It also helped draft and update this
-README, prepare its diagrams and renderer-based example images, and propose
-approaches to animation.
-
-AI-assisted changes were inspected and exercised with focused checks, including
-generator/callback equivalence, wall-grid validation, isolated wheel installation,
-and simulated MLX calls. The contributors remain responsible for understanding
-and verifying the code. Simulated rendering checks do not replace testing a
-native Linux window, and historical results do not certify every later change.
+and connect parsing/generation/solving/export.
 
 ## License
 
