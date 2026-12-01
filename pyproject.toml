@@ -14,3 +14,7 @@ build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
 packages = ["mazegen"]
+
+[[tool.mypy.overrides]]
+module = "mlx"
+ignore_missing_imports = true
