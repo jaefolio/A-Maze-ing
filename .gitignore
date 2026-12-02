@@ -1,5 +1,6 @@
 __pycache__
 maze_analyzer.py
 .venv
+venv
 config.txt
 maze.txt

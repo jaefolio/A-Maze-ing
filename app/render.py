@@ -350,7 +350,7 @@ def wall_steps(
     return current_maze.walls
 
 
-def compute_path(maze: Maze) -> str:
+def compute_path(maze: Maze, data: dict[str, Any]) -> str:
     """Solves a maze and encodes the route as direction characters.
 
     Args:
@@ -374,6 +374,14 @@ def compute_path(maze: Maze) -> str:
         directions[(x2 - x1, y2 - y1)]
         for (x1, y1), (x2, y2) in zip(path, path[1:])
     )
+    with open(data["OUTPUT_FILE"], "w", encoding="utf-8") as file:
+        for row in maze.walls:
+            file.write("".join(f"{walls:X}" for walls in row) + "\n")
+        file.write("\n")
+        file.write(f"{maze.entry_point[0]},{maze.entry_point[1]}\n")
+        file.write(f"{maze.exit_point[0]},{maze.exit_point[1]}\n")
+        file.write(path_str + "\n")
+    print(f"Maze saved to {data['OUTPUT_FILE']}")
 
     return path_str
 
@@ -439,7 +447,7 @@ def on_key(keycode: int, maze: MazeState) -> int:
         )
         maze.origin = None
 
-        new_path = compute_path(new_maze)
+        new_path = compute_path(new_maze, maze.data)
         if not new_path:
             maze.path_str = saved_path
             raise ValueError("No path from entry to exit")
