@@ -34,7 +34,7 @@ KEY_1 = 49  # regenerate maze
 KEY_2 = 50  # show/hide shortest path
 KEY_3 = 51  # change wall colors
 KEY_4 = 52  # exit key
-KEY_5 = 53
+KEY_5 = 53  # animation
 
 
 @dataclass
@@ -142,8 +142,8 @@ def draw_block(
         h: Rectangle height in pixels.
         color: 32-bit ARGB color value in little-endian byte order.
     """
-    x0 = max(0, x)
-    y0 = max(0, y)
+    x0 = x
+    y0 = y
     x1 = min(WIDTH, x + w)
     y1 = min(HEIGHT, y + h)
     if x0 >= x1 or y0 >= y1:
@@ -421,7 +421,6 @@ def on_key(keycode: int, maze: MazeState) -> int:
         entry: tuple[int, int] = maze.data["ENTRY"]
         exit: tuple[int, int] = maze.data["EXIT"]
         step = [0]
-        saved_path = maze.path_str
         if maze.animate:
             maze.path_str = ""
 
@@ -447,10 +446,12 @@ def on_key(keycode: int, maze: MazeState) -> int:
         )
         maze.origin = None
 
-        new_path = compute_path(new_maze, maze.data)
-        if not new_path:
-            maze.path_str = saved_path
-            raise ValueError("No path from entry to exit")
+        try:
+            new_path = compute_path(new_maze, maze.data)
+        except ValueError as e:
+            print(f"Maze generation error: {e}")
+            maze.m.mlx_loop_exit(maze.mlx_ptr)
+            return 1
         maze.grid = new_maze.walls
         maze.start = new_maze.entry_point
         maze.exit = new_maze.exit_point
@@ -470,9 +471,10 @@ def on_key(keycode: int, maze: MazeState) -> int:
 
     elif keycode == KEY_5:
         maze.animate = not maze.animate
-        print(f"Animation mode: {'ON' if maze.animate else 'OFF'}")
+        print(f"Animation: {'On' if maze.animate else 'Off'}")
 
     return 0
+
 
 
 def generate_maze(grid: list[list[int]],

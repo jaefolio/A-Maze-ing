@@ -7,11 +7,11 @@
 
 
 WIDTH = 20
-HEIGHT=15
+HEIGHT=20
 
 # Coordinates format is x,y
 ENTRY=0,0
-EXIT= 19,14  
+EXIT= 19,19
 
 # Output settings
 OUTPUT_FILE=maze.txt
@@ -22,3 +22,4 @@ PERFECT=True
 # ==========================================
 SEED=42
 RANDOM_EXTRA_SETTING = true
+ALGORITHM = dfs
