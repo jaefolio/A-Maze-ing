@@ -42,6 +42,20 @@ class MazeValidation(BaseModel):
             return random.randint(0, 2**31 - 1)
         return value
 
+    @field_validator('ALGORITHM', mode='before')
+    @classmethod
+    def parse_algo(cls, value: typing.Any) -> str | typing.Any:
+        """
+        Falls back to origin shift algorithm if the configuration
+        value is empty or None and normalizes casing/whitespace.
+        """
+        if (value is None or
+                isinstance(value, str) and not value.strip()):
+            return "origin_shift"
+        if isinstance(value, str):
+            return value.strip().lower()
+        return value
+
     @field_validator('ENTRY', 'EXIT', mode='before')
     @classmethod
     def parse_coordinates(cls,
