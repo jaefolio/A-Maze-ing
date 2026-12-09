@@ -28,3 +28,7 @@ lint: .venv/bin/python
 lint-strict: .venv/bin/python
 	.venv/bin/python -m flake8 . --extend-exclude=.venv,venv
 	.venv/bin/python -m mypy . --exclude '(^|/)\.?venv/' --strict
+
+mazegen: .venv/bin/python
+	.venv/bin/python -m pip install build
+	.venv/bin/python -m build --wheel --outdir .

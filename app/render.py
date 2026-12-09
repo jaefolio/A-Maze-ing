@@ -476,7 +476,6 @@ def on_key(keycode: int, maze: MazeState) -> int:
     return 0
 
 
-
 def generate_maze(grid: list[list[int]],
                   start: tuple[int, int],
                   exit: tuple[int, int],
