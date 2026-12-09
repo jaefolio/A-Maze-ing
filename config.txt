@@ -2,23 +2,10 @@
 # A-Maze-ing Configuration File
 # ==========================================
 
-# Notice the empty lines below. The parser must ignore them.
-
-
-
-WIDTH = 20
+WIDTH=20
 HEIGHT=20
-
-# Coordinates format is x,y
 ENTRY=0,0
 EXIT= 19,19
-
-# Output settings
 OUTPUT_FILE=maze.txt
-
-# ==========================================
-# Optional/Garbage values the user might add
-# ==========================================
-SEED= None
-RANDOM_EXTRA_SETTING = true
-ALGORITHM = dfs
+ALGORITHM=dfs
+SEED=42
