@@ -1,8 +1,10 @@
 from pydantic import (
     BaseModel,
+    Field,
     field_validator,
     model_validator
 )
+import random
 import typing
 
 
@@ -12,8 +14,8 @@ class MazeValidation(BaseModel):
     ENTRY: tuple[int, int]
     EXIT: tuple[int, int]
     OUTPUT_FILE: str
-    PERFECT: bool
-    SEED: int | None = None
+    PERFECT: bool = True
+    SEED: int = Field(default=None, validate_default=True)
     # ANIMATION: select which generator's steps the MLX viewer will replay.
     ALGORITHM: typing.Literal["origin_shift", "dfs"] = "origin_shift"
     """Validates and normalizes maze configuration fields using Pydantic.
@@ -29,6 +31,16 @@ class MazeValidation(BaseModel):
         ALGORITHM: Maze generation algorithm name, either ``"origin_shift"`` or
             ``"dfs"``.
     """
+    @field_validator('SEED', mode='before')
+    @classmethod
+    def parse_seed(cls, value: typing.Any) -> int | typing.Any:
+        """
+        Assigns a random seed if the configuration value is empty or None.
+        """
+        if (value is None or
+                (isinstance(value, str) and not value.strip())):
+            return random.randint(0, 2**31 - 1)
+        return value
 
     @field_validator('ENTRY', 'EXIT', mode='before')
     @classmethod
