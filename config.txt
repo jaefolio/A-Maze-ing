@@ -2,10 +2,18 @@
 # A-Maze-ing Configuration File
 # ==========================================
 
+# ==========================================
+# Mandatory Keys
+# ==========================================
 WIDTH=20
 HEIGHT=20
 ENTRY=0,0
-EXIT= 19,19
+EXIT=19,19
 OUTPUT_FILE=maze.txt
-ALGORITHM=dfs
+PERFECT=False
+
+# ==========================================
+# Optional Keys
+# ==========================================
+ALGORITHM=origin_shift
 SEED=42

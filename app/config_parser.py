@@ -14,7 +14,7 @@ class MazeValidation(BaseModel):
     ENTRY: tuple[int, int]
     EXIT: tuple[int, int]
     OUTPUT_FILE: str
-    PERFECT: bool = True
+    PERFECT: bool = False
     SEED: int = Field(default=None, validate_default=True)
     # ANIMATION: select which generator's steps the MLX viewer will replay.
     ALGORITHM: typing.Literal["origin_shift", "dfs"] = "origin_shift"

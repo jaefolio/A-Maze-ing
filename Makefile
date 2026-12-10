@@ -1,4 +1,4 @@
-.PHONY: install run debug clean fclean lint lint-strict 
+.PHONY: install run debug clean fclean lint lint-strict build
 
 install: .venv/bin/python
 	.venv/bin/python -m pip install "pydantic>=2,<3" flake8 mypy
@@ -17,11 +17,11 @@ debug: .venv/bin/python
 	.venv/bin/python -m pdb a_maze_ing.py config.txt
 
 clean:
-	rm -rf __pycache__ mazegen/__pycache__ .mypy_cache
+	rm -rf __pycache__ mazegen/__pycache__ .mypy_cache .test dist/
 
 
 fclean: clean
-	rm -rf .venv .test dist/
+	rm -rf .venv
 
 lint: .venv/bin/python
 	.venv/bin/python -m flake8 . --extend-exclude=.venv,venv
