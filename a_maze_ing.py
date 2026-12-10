@@ -58,7 +58,13 @@ def main() -> None:
         print(f"Maze saved to {data['OUTPUT_FILE']}")
     except ValidationError as e:
         for error in e.errors():
-            print(f"Error: {error['msg']}")
+            loc = error["loc"]
+            field = str(loc[0]) if loc else ""
+            message = error["msg"].removeprefix("Value error, ")
+            if field:
+                print(f"Error: {field}: {message}")
+            else:
+                print(f"Error: {message}")
         sys.exit(1)
     except FileNotFoundError as e:
         print(f"Invalid file name: {e}")

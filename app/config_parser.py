@@ -132,5 +132,5 @@ def parse_config(filename: str) -> dict[str, typing.Any]:
             key, separator, value = line.partition('=')
             if not separator or not key.strip():
                 raise ValueError(f"Line {number}: expected KEY=VALUE")
-            items[key.strip()] = value.strip()
+            items[key.strip().upper()] = value.strip()
     return MazeValidation(**items).model_dump()
