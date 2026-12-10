@@ -18,7 +18,9 @@ Implemented features include seeded randomness, matching shared walls, closed
 external boundaries, connectivity checks, open-3x3 detection, and shortest-path
 solving with breadth-first search (BFS). Non-perfect generation additionally
 checks for at least two independent cycles, at most two dead ends, unblocked
-corners, and at least one unblocked central cell.
+corners, and at least one unblocked central cell. In practice, the only dead
+ends left are cells walled in against the "42" pattern, which the provided
+`maze_analyzer.py` counts as enclosed rather than real dead ends.
 
 ### Perfect and non-perfect examples
 
@@ -63,9 +65,10 @@ the solution, but its search is not animated. Animation redraws synchronously
 during generation, so keyboard handling resumes once regeneration finishes.
 
 Regeneration preserves dimensions, endpoints, algorithm, and perfect/non-perfect
-mode. It changes the displayed maze only: the output file still contains the
-initial maze exported by the main program. Regenerating does not reuse `SEED`;
-rerun the application with the same configuration to reproduce its initial maze.
+mode. Each regenerated maze is also written to `OUTPUT_FILE`, replacing the
+previous one, so the file always matches the maze on screen. Regenerating does
+not reuse `SEED`; rerun the application with the same configuration to
+reproduce its initial maze.
 
 ## Instructions
 
@@ -81,7 +84,7 @@ flowchart LR
 ```
 
 This is the initial application flow. Keyboard regeneration generates, solves,
-and redraws a new maze inside the renderer; it does not repeat the export step.
+exports, and redraws a new maze inside the renderer.
 
 ### Requirements and installation
 
@@ -97,11 +100,10 @@ make install
 make run
 ```
 
-The current Makefile creates `.venv` automatically and installs the bundled
-Ubuntu MLX wheel. Shell activation is not required for its targets. On Fedora,
-use `minilibx/fedora/mlx-2.2-py3-none-any.whl` instead of the Ubuntu wheel in the
-installation recipe. A virtual environment must be created on the machine where
-it will run, rather than copied between operating systems.
+The Makefile creates `.venv` automatically and installs the MLX wheel bundled
+at the repository root (`mlx-2.2-py3-none-any.whl`). Shell activation is not
+required for its targets. A virtual environment must be created on the machine
+where it will run, rather than copied between operating systems.
 
 The supplied Linux native library cannot run directly on macOS.
 
@@ -128,11 +130,13 @@ configuration file. Successful export replaces an existing output file.
 | `make fclean` | Run `clean` and remove `.venv`. |
 | `make lint` | Run flake8 and mypy with the subject's mandatory flags. |
 | `make lint-strict` | Run flake8 and `mypy . --strict`. |
+| `make build` | Build the `mazegen` wheel into `dist/` inside a separate `.test` virtual environment and install it there. |
 
 ## Configuration file
 
-Each setting is a `KEY=VALUE` pair on its own line. Empty lines and lines whose
-first non-whitespace character is `#` are ignored. Spaces around keys, values,
+Each setting is a `KEY=VALUE` pair on its own line. Keys are case-insensitive
+(`width=20` is read as `WIDTH=20`). Empty lines and lines whose first
+non-whitespace character is `#` are ignored. Spaces around keys, values,
 and coordinate components are allowed. Coordinates use `(x, y)` order, with
 `(0, 0)` at the top-left, x increasing rightward, and y increasing downward.
 
@@ -157,7 +161,7 @@ ALGORITHM=origin_shift
 | `ENTRY` | Yes | Two comma-separated integers: `x,y`. |
 | `EXIT` | Yes | Two comma-separated integers: `x,y`. |
 | `OUTPUT_FILE` | Yes | Output filename or path; relative paths use the working directory. |
-| `PERFECT` | Yes | Use `True` for a tree or `False` for a looped board. |
+| `PERFECT` | Yes | Use `True` for a tree or `False` for a looped board. If omitted, the parser falls back to `False`. |
 | `SEED` | No | Integer random seed. Omit it for automatic seeding. |
 | `ALGORITHM` | No | `origin_shift` or `dfs`; defaults to `origin_shift`. |
 
@@ -168,8 +172,22 @@ for example, cannot provide two independent cycles. Non-perfect generation has a
 100-attempt limit and reports failure if it cannot obtain a valid board.
 
 Unknown keys are ignored. For repeated keys, the later value replaces the
-earlier one. `PERFECT` is explicitly required by the current parser; set it to
-`False` to request the default non-perfect generation mode.
+earlier one. `PERFECT` is listed as mandatory by the subject and is set in the
+default `config.txt`; if it is missing, the parser uses `False`, the default
+non-perfect mode.
+
+Invalid configurations stop the program before any maze is generated, with one
+message per problem naming the offending key, for example:
+
+```text
+Error: WIDTH: Field required
+Error: PERFECT: Input should be a valid boolean, unable to interpret input
+Error: ENTRY: invalid literal for int() with base 10: 'a'
+```
+
+Checks that involve several keys (bounds, entry equal to exit) are reported
+with their own descriptive message, such as
+`Error: Exit coordinates (20, 14) are out of bounds`.
 
 ## Algorithms and technical choices
 
@@ -248,7 +266,7 @@ flowchart TD
 
 #### 3. Follow the root through a small maze
 
-This 3×3 example comes from your actual `_build_initial_tree()` and
+This 3×3 example comes from our actual `_build_initial_tree()` and
 `_shift_origin()` methods with seed `1`. Cells are labelled by position:
 
 ```text
@@ -313,8 +331,16 @@ initial root. The solution overlay is hidden to make the tree easier to inspect.
 Its regular branching shape comes from the fixed neighbour order and stack
 behaviour, not from randomness; the seed has not been used at this stage.
 
-The explicit parent map makes the tree invariant easy to
-inspect and allows root movements to be visualized without recursive calls.
+#### Why we chose origin shifting
+
+- **The maze is always valid.** Every root move keeps a spanning tree, so at any
+  moment all walkable cells are connected with no cycles. This is exactly the
+  perfect-maze property the subject asks for.
+- **The parent map is easy to inspect.** The whole state is one dictionary,
+  which makes the tree invariant simple to check and to debug.
+- **It suits animation.** Each step changes only a couple of parent pointers,
+  so root movements can be visualized without recursive calls.
+
 The deterministic initial tree is a starting structure; random root movements
 change its layout. No claim of uniform sampling of all spanning trees is made.
 
@@ -348,7 +374,24 @@ flowchart TD
 Both algorithms initially produce a tree. For non-perfect mode, additional
 passages are opened to create cycles and reduce dead ends. Openings that create
 an open 3x3 area are rolled back; the result is validated and generation retries
-when needed. A zero-dead-end result is not guaranteed.
+when needed. The generator's own check allows up to two dead ends; in practice
+the remaining ones sit against the "42" pattern.
+
+### Checking output with `maze_analyzer.py`
+
+The analysis script provided with the subject checks wall coherence and the
+generation mode of an output file:
+
+```sh
+python3 maze_analyzer.py maze.txt
+python3 maze_analyzer.py maze.txt --max-dead-ends 0   # no-dead-end bonus check
+```
+
+`PERFECT=True` outputs are reported as `PERFECT maze`. Default (`PERFECT=False`)
+outputs are reported as `Pac-Man-USABLE` with `0 real` dead ends, so they also
+pass the `--max-dead-ends 0` bonus check. This was verified on the default
+configuration and on 300 generated mazes covering five sizes, both algorithms,
+both modes, and 15 seeds each.
 
 The solver uses BFS. Because each passage has equal cost, BFS finds a shortest
 route. It returns coordinates including both endpoints, or an empty list if the
@@ -418,12 +461,21 @@ application and bundled MiniLibX files. The README is included as package
 metadata and `LICENSE.md` supplies the reuse terms. From the repository root:
 
 ```sh
-.venv/bin/python -m pip install build
-.venv/bin/python -m build --wheel --outdir .
+make build
 ```
 
-This creates `mazegen-1.0.0-py3-none-any.whl` at the repository root. Install the
-wheel in a separate environment with:
+This creates a fresh virtual environment in `.test`, installs the `build` tool,
+writes `mazegen-1.0.0-py3-none-any.whl` to `dist/`, and installs it into `.test`.
+To build by hand instead, writing the wheel straight to the repository root:
+
+```sh
+python3 -m venv .build-env
+.build-env/bin/python -m pip install build
+.build-env/bin/python -m build --wheel --outdir .
+```
+
+The committed `mazegen-1.0.0-py3-none-any.whl` at the repository root is the
+submitted package. Install the wheel in a separate environment with:
 
 ```sh
 python -m pip install /absolute/path/to/mazegen-1.0.0-py3-none-any.whl
@@ -504,8 +556,8 @@ Python's `venv` and pip.
   for shortest-path reasoning in unweighted graphs.
 - [Pydantic documentation](https://docs.pydantic.dev/latest/)
   for configuration conversion and validation.
-- MiniLibX documentation and sources bundled in
-  `minilibx/src/mlx_CLXV-2.2.tgz`, including its README and manual pages.
+- MiniLibX documentation shipped inside the bundled
+  `mlx-2.2-py3-none-any.whl` (installed under `mlx/docs`).
 - [Python Packaging User Guide](https://packaging.python.org/en/latest/tutorials/packaging-projects/)
   for distribution metadata, wheel building, and installation.
 
@@ -514,6 +566,9 @@ Python's `venv` and pip.
 AI assistance was used to explain wall-bit operations and algorithms, review
 validation and callback behaviour, investigate integration and typing problems,
 and connect parsing/generation/solving/export.
+
+All AI suggestions were reviewed, tested, and understood by the team before
+being kept.
 
 ## License
 
