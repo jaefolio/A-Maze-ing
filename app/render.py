@@ -381,8 +381,6 @@ def compute_path(maze: Maze, data: dict[str, Any]) -> str:
         file.write(f"{maze.entry_point[0]},{maze.entry_point[1]}\n")
         file.write(f"{maze.exit_point[0]},{maze.exit_point[1]}\n")
         file.write(path_str + "\n")
-    print(f"Maze saved to {data['OUTPUT_FILE']}")
-
     return path_str
 
 

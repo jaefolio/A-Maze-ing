@@ -73,6 +73,13 @@ def main() -> None:
         print(f"Unknown error occured: {e}")
         sys.exit(1)
 
+    print("=== A-Maze-ing controls ===")
+    print("1: Regenerate Maze")
+    print("2: Show/ Hide shortest path")
+    print("3: Change wall color")
+    print("4: Quit")
+    print("5: Toggle animation")
+    print("===========================")
     try:
         generate_maze(*parse_maze(data["OUTPUT_FILE"]), data)
     except Exception as e:
