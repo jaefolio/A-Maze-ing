@@ -2,7 +2,7 @@
 
 install: .venv/bin/python
 	.venv/bin/python -m pip install "pydantic>=2,<3" flake8 mypy
-	.venv/bin/python -m pip install minilibx/ubuntu/mlx-2.2-py3-none-any.whl
+	.venv/bin/python -m pip install mlx-2.2-py3-none-any.whl
 
 .venv/bin/python:
 	python3 -m venv .venv
@@ -17,7 +17,7 @@ debug: .venv/bin/python
 	.venv/bin/python -m pdb a_maze_ing.py config.txt
 
 clean:
-	rm -rf __pycache__ mazegen/__pycache__ .mypy_cache .test dist/
+	rm -rf __pycache__  .mypy_cache mazegen/__pycache__ mazegen/.mypy_cache app/__pycache__ .test dist/ 
 
 
 fclean: clean
@@ -36,7 +36,7 @@ lint-strict: .venv/bin/python
 build: .test/bin/python
 	.test/bin/python -m pip install --upgrade pip build
 	.test/bin/python -m pip install "pydantic>=2,<3"
-	.test/bin/python -m pip install minilibx/ubuntu/mlx-2.2-py3-none-any.whl
+	.test/bin/python -m pip install mlx-2.2-py3-none-any.whl
 	.test/bin/python -m build --wheel --outdir dist
 	.test/bin/python -m pip install --force-reinstall dist/*.whl
 	rm -rf build/ *.egg-info
